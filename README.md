@@ -127,3 +127,20 @@ grep -w "millionth" data.txt
 ```bash
 sort data.txt | uniq -u
 ```
+
+### Level 9 → 10: Binary Files & Strings
+**Objetivo:** La contraseña está en `data.txt`, un archivo binario difícil de leer, precedida por varios caracteres `=`.
+**Concepto:** Los archivos binarios contienen datos no textuales. El comando `strings` extrae secuencias de caracteres "imprimibles" (texto humano) de cualquier archivo.
+```bash
+strings data.txt | grep "===="
+```
+
+### Level 10 → 11: Base64 Decoding
+
+**Objetivo:** El archivo data.txt contiene datos codificados en Base64. Concepto: Base64 es un método de codificación que representa datos binarios usando caracteres ASCII. No es encriptación (no requiere clave). La herramienta base64 permite codificar y decodificar (-d).
+
+```bash
+base64 -d data.txt
+# O usando pipes:
+cat data.txt | base64 -d
+```
